@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renavital</title>
+  <meta name="description" content="Renavital daily supplements, formulated for South African lives.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="rv">
+  <div id="site-header"></div>
+  <main class="page pad" data-pdp></main>
+  <div id="site-footer"></div>
+</div>
+<div class="sticky-buy" data-sticky></div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get('id');
+  const p = RV.byId(id) || RV.PRODUCTS[0];
+  const subPrice = Math.round(p.price * (1 - RV.SUB_DISCOUNT));
+  document.title = p.name + ' — ' + p.sub.split(' · ')[0] + ' | Renavital';
+
+  const REVIEWS = {
+    r: [['Finally, one I stick to', 'Two capsules with breakfast and done. I’ve noticed I’m not crashing at 3pm anymore.', 'Thandi M.', 'Johannesburg'], ['Clear label, no fluff', 'I like that I can see exactly what’s in it and why. Easy to swallow too.', 'Riaan V.', 'Pretoria'], ['Great value', 'Cheaper than buying three separate supplements. Delivery to Durban took 2 days.', 'Nadia P.', 'Durban']],
+    gw: [['My nails thank me', 'Ten weeks in and my nails have stopped splitting. Love the bottle too.', 'Lerato K.', 'Cape Town'], ['Part of my routine', 'Easy addition next to my multi. Subscribed so I never run out.', 'Ayesha D.', 'Johannesburg'], ['Gentle on my stomach', 'Other beauty supplements made me nauseous. This one doesn’t.', 'Megan S.', 'Gqeberha']],
+    cr: [['My new evening ritual', 'Take it with tea after supper. I fall asleep easier and wake up less groggy.', 'Sipho N.', 'Bloemfontein'], ['No morning fog', 'Doesn’t knock me out, just helps me switch off. Exactly what I wanted.', 'Carla J.', 'Stellenbosch'], ['Leg cramps gone', 'I bought it for sleep, but my night-time cramps have settled too.', 'Fatima A.', 'Cape Town']],
+    gd: [['Bloating much better', 'After about three weeks I noticed a real difference after meals.', 'Kim B.', 'Durban'], ['Love that it’s shelf-stable', 'I travel a lot and don’t need to keep it in the fridge.', 'Thabo M.', 'Polokwane'], ['One a day, easy', 'Simple, and the capsules are small. Will reorder.', 'Zanele R.', 'East London']],
+  };
+  const revs = REVIEWS[p.id] || [];
+  const related = RV.PRODUCTS.filter((x) => x.id !== p.id);
+
+  RV.$('[data-pdp]').innerHTML = `
+    <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="shop.html?cat=${p.cat}">${RV.CATS[p.cat]}</a></li><li>${p.name}</li></ol>
+    <div class="pdp" style="--card:${p.card}">
+      <div class="gallery">
+        <div class="gallery__main" data-main>
+          <span class="ring ring--lg"></span><span class="ring ring--sm"></span>
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+          <img class="bottle" src="${p.img}" alt="Renavital ${p.code} ${p.name} bottle">
+        </div>
+        <div class="gallery__thumbs">
+          <button type="button" class="gthumb is-on" data-view="front" aria-label="Bottle view"><img src="${p.img}" alt=""></button>
+          <button type="button" class="gthumb gthumb--alt" data-view="alt" aria-label="Bottle on lavender"><img src="${p.img}" alt=""></button>
+          <button type="button" class="gthumb" data-view="life" aria-label="Lifestyle photo"><img class="photo" src="assets/images/lifestyle-unused.jpg" alt=""></button>
+        </div>
+      </div>
+
+      <div class="pdp__info">
+        <p class="eyebrow pdp__cat">${RV.CATS[p.cat]} · ${p.code}</p>
+        <h1 class="pdp__title">${p.name}</h1>
+        <p class="pdp__tag">${p.tagline}</p>
+        <div class="pdp__rating">${RV.stars(p.rating)} <span>${p.rating}</span> · <a href="#reviews">${p.reviews} reviews</a></div>
+        <p class="pdp__price" data-price>${RV.fmt(p.price)} <small>${p.caps}</small></p>
+        <p class="pdp__desc">${p.description}</p>
+
+        <div class="opts" role="radiogroup" aria-label="Purchase option">
+          <label class="opt"><input type="radio" name="mode" value="once" checked><span class="opt__txt"><b>One-time purchase</b><small>30 day supply</small></span><span class="opt__price">${RV.fmt(p.price)}</span></label>
+          <label class="opt"><input type="radio" name="mode" value="sub"><span class="opt__txt"><b>Subscribe &amp; save <span class="save-pill">SAVE 10%</span></b><small>Delivered every 30 days · skip or cancel any time</small></span><span class="opt__price">${RV.fmt(subPrice)}<s>${RV.fmt(p.price)}</s></span></label>
+        </div>
+
+        <div class="buy">
+          <div class="qty qty--lg" aria-label="Quantity"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><span data-qv>1</span><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+          <button type="button" class="btn-primary" data-buy>Add to bag · ${RV.fmt(p.price)}</button>
+        </div>
+
+        <div class="trust">
+          <div><span>🚚</span>Free delivery over ${RV.fmt(RV.FREE_SHIPPING)}</div>
+          <div><span>🇿🇦</span>Made in South Africa</div>
+          <div><span>↺</span>30-day happiness guarantee</div>
+        </div>
+
+        <div class="acc" data-accordion>
+          <details open><summary>What it does</summary><div class="acc__body"><ul>${p.benefits.map((b) => `<li>${b}</li>`).join('')}</ul></div></details>
+          <details><summary>What’s inside</summary><div class="acc__body">
+            <table class="facts"><thead><tr><th>Per daily serving</th><th>Amount</th><th>%NRV*</th></tr></thead>
+            <tbody>${p.ingredients.map((i) => `<tr><td>${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td></tr>`).join('')}</tbody></table>
+            <p class="facts__foot">*Nutrient Reference Value. †No NRV established. Vegan capsule (HPMC). Free from gluten, dairy, soy and artificial colourants.</p>
+          </div></details>
+          <details><summary>How to take it</summary><div class="acc__body"><ol>${p.howTo.map((h) => `<li>${h}</li>`).join('')}</ol></div></details>
+          <details><summary>Delivery &amp; returns</summary><div class="acc__body">Courier to your door anywhere in South Africa (2–4 working days to main centres) or collect from a pick-up point near you. Free delivery on orders over ${RV.fmt(RV.FREE_SHIPPING)}. Unopened products can be returned within 30 days. <a href="policies.html#shipping">Full delivery &amp; returns policy</a>.</div></details>
+          <details><summary>Good to know</summary><div class="acc__body">Do not exceed the recommended daily dose. If you are pregnant, breastfeeding, taking medication or have a medical condition, check with your doctor or pharmacist before use. Keep out of reach of children. Store below 25°C in a dry place.<br><br><em>This product has not been evaluated by SAHPRA. It is not intended to diagnose, treat, cure or prevent any disease.</em></div></details>
+        </div>
+      </div>
+    </div>
+
+    <section class="benefits">
+      ${p.benefits.map((b, i) => `<div><span class="serif">0${i + 1}</span><p>${b}</p></div>`).join('')}
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="reviews__head">
+        <div><p class="eyebrow" style="margin-bottom:16px">Reviews</p><h2 class="display" style="font-size:clamp(36px,4vw,52px)">What people say.</h2></div>
+        <div class="reviews__score"><b>${p.rating}</b><div>${RV.stars(p.rating)}<small>Based on ${p.reviews} reviews</small></div></div>
+      </div>
+      <div class="reviews__grid">
+        ${revs.map((r) => `<article class="review">${RV.stars(5)}<h3>${r[0]}</h3><p>${r[1]}</p><footer><b>${r[2]}</b> · ${r[3]} · Verified buyer</footer></article>`).join('')}
+      </div>
+      <p class="sample-note">Sample reviews shown for this demo. Real, verified customer reviews appear here once the store is live.</p>
+    </section>
+
+    <section class="related lineup" style="padding:0">
+      <p class="eyebrow" style="margin-bottom:16px">Complete your routine</p>
+      <h2 class="display">Pairs well with.</h2>
+      <div class="products">${related.map(RV.card).join('')}</div>
+    </section>`;
+
+  // Gallery
+  const main = RV.$('[data-main]');
+  const views = {
+    front: () => { main.style.background = p.card; main.innerHTML = `<span class="ring ring--lg"></span><span class="ring ring--sm"></span>${p.badge ? `<span class="badge">${p.badge}</span>` : ''}<img class="bottle" src="${p.img}" alt="Renavital ${p.code} ${p.name} bottle">`; },
+    alt: () => { main.style.background = 'var(--lavender)'; main.innerHTML = `<span class="ring ring--lg" style="border-color:rgba(54,67,138,.18)"></span><img class="bottle" src="${p.img}" alt="Renavital ${p.name} bottle" style="transform:rotate(6deg) scale(1.08)">`; },
+    life: () => { main.innerHTML = `<img class="photo" src="assets/images/lifestyle-unused.jpg" alt="Renavital lifestyle">`; },
+  };
+  RV.$$('[data-view]').forEach((b) => b.addEventListener('click', () => {
+    RV.$$('[data-view]').forEach((x) => x.classList.toggle('is-on', x === b)); views[b.dataset.view]();
+  }));
+
+  // Purchase
+  let qty = 1;
+  const btn = RV.$('[data-buy]'), qv = RV.$('[data-qv]');
+  const mode = () => RV.$('input[name="mode"]:checked').value;
+  const unit = () => (mode() === 'sub' ? subPrice : p.price);
+  const refresh = () => {
+    qv.textContent = qty;
+    btn.textContent = 'Add to bag · ' + RV.fmt(unit() * qty);
+    RV.$('[data-price]').innerHTML = `${RV.fmt(unit())} <small>${mode() === 'sub' ? 'every 30 days' : p.caps}</small>`;
+    sticky.querySelector('small').textContent = RV.fmt(unit());
+  };
+  RV.$$('[data-q]').forEach((b) => b.addEventListener('click', () => { qty = Math.max(1, Math.min(10, qty + Number(b.dataset.q))); refresh(); }));
+  RV.$$('input[name="mode"]').forEach((r) => r.addEventListener('change', refresh));
+  const buy = () => { RV.cart.add(p.id, qty, mode() === 'sub'); RV.toast(`${qty} × ${p.name} added to your bag`); RV.openCart(); };
+  btn.addEventListener('click', buy);
+
+  // Mobile sticky add-to-bag
+  const sticky = RV.$('[data-sticky]');
+  sticky.innerHTML = `<span class="thumb" style="--card:${p.card};width:44px;height:52px"><img src="${p.img}" alt=""></span><span><b>${p.name}</b><small>${RV.fmt(p.price)}</small></span><button type="button" class="btn-primary">Add to bag</button>`;
+  sticky.querySelector('button').addEventListener('click', buy);
+  new IntersectionObserver(([e]) => sticky.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(btn);
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your bag — Renavital</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="rv">
+  <div id="site-header"></div>
+  <main class="page pad">
+    <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Your bag</li></ol>
+    <h1 class="display" style="margin-bottom:40px">Your bag.</h1>
+    <div data-cart-page></div>
+  </main>
+  <div id="site-footer"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  const root = RV.$('[data-cart-page]');
+  let code = sessionStorage.getItem('rv_code') || '';
+  const render = () => {
+    const lines = RV.cart.lines();
+    if (!lines.length) {
+      root.innerHTML = `<div class="cart-empty" style="margin:0;padding:64px 0;text-align:left"><p class="cart-empty__title">Your bag is empty.</p><p>Start with what you need. Each formula is a 30 day supply.</p><a href="shop.html" class="btn-primary">Shop the range</a></div>`;
+      return;
+    }
+    const t = RV.totals(code, 'courier');
+    root.innerHTML = `
+      <div class="cartpage">
+        <div>
+          ${RV.shipProgress(t.sub - t.discount)}
+          ${lines.map(RV.lineHTML).join('')}
+          <p style="margin-top:24px"><a href="shop.html" class="text-link">Continue shopping</a></p>
+        </div>
+        <aside class="summary">
+          <h2>Order summary</h2>
+          <div class="sumrow"><span>Subtotal</span><span>${RV.fmt(t.sub)}</span></div>
+          ${t.discount ? `<div class="sumrow sumrow--save"><span>Discount (${code.toUpperCase()})</span><span>−${RV.fmt(t.discount)}</span></div>` : ''}
+          <div class="sumrow"><span>Delivery</span><span>${t.shipping ? 'From ' + RV.fmt(RV.SHIPPING[1].price) : 'Free'}</span></div>
+          <form class="code" data-code>
+            <label for="code" class="sr-only">Discount code</label>
+            <input id="code" placeholder="Discount code" value="${RV.esc(code)}">
+            <button type="submit">Apply</button>
+          </form>
+          <p class="code-msg">${code ? (t.rate ? `<b>${code.toUpperCase()}</b> applied: ${t.rate * 100}% off.` : 'That code isn’t valid.') : 'Try <b>WELCOME10</b> for 10% off your first order.'}</p>
+          <div class="sumrow sumrow--total"><span>Estimated total</span><span>${RV.fmt(t.sub - t.discount + (t.shipping ? RV.SHIPPING[1].price : 0))}</span></div>
+          <a href="checkout.html" class="btn-primary btn-block">Secure checkout</a>
+          <div class="pay-logos"><span>VISA</span><span>Mastercard</span><span>Instant EFT</span><span>SnapScan</span><span>Zapper</span><span>PayFast</span></div>
+        </aside>
+      </div>`;
+    RV.$('[data-code]').addEventListener('submit', (e) => {
+      e.preventDefault(); code = RV.$('#code').value.trim(); sessionStorage.setItem('rv_code', code); render();
+    });
+  };
+  document.addEventListener('rv:cart', render);
+  render();
+})();
+</script>
+</body>
+</html>

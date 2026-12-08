@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Renavital</title>
+  <meta name="description" content="Get in touch with Renavital by WhatsApp, email or our contact form.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="rv">
+  <div id="site-header"></div>
+  <section class="page-head pad">
+    <p class="eyebrow">Contact</p>
+    <h1 class="display">We’re here to <span class="serif" style="color:var(--serif-accent)">help.</span></h1>
+    <p class="page-head__lede">Questions about a formula, an order or a subscription? Real people, usually within one working day.</p>
+  </section>
+  <main class="page pad">
+    <div class="contact-grid">
+      <form class="stack" data-contact>
+        <div class="grid-2">
+          <div class="field"><label for="cn">Name</label><input id="cn" autocomplete="name" required></div>
+          <div class="field"><label for="ce">Email</label><input id="ce" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="ct">Topic</label><select id="ct"><option>Product question</option><option>My order</option><option>Subscription</option><option>Returns</option><option>Stockists + wholesale</option><option>Something else</option></select></div>
+          <div class="field"><label for="co">Order number <small style="font-weight:500;color:var(--muted)">(optional)</small></label><input id="co" placeholder="RV-123456"></div>
+        </div>
+        <div class="field"><label for="cm">Message</label><textarea id="cm" required></textarea></div>
+        <button type="submit" class="btn-primary" style="align-self:flex-start">Send message</button>
+      </form>
+
+      <div class="contact-cards">
+        <a class="ccard" href="#" data-demo="Demo: this opens WhatsApp chat with Renavital’s business number."><p class="eyebrow">WhatsApp</p><b>Chat with us</b><p>Fastest for order questions · Mon–Fri 8am–5pm</p></a>
+        <a class="ccard" href="#" data-demo="Demo: this opens an email to Renavital’s support inbox."><p class="eyebrow">Email</p><b>hello@renavital.co.za</b><p>We reply within one working day</p></a>
+        <a class="ccard" href="faqs.html"><p class="eyebrow">Help centre</p><b>Browse FAQs</b><p>Delivery, returns, subscriptions and products</p></a>
+        <a class="ccard" href="track.html"><p class="eyebrow">Orders</p><b>Track my order</b><p>Enter your RV order number</p></a>
+      </div>
+    </div>
+
+    <section class="wholesale" id="wholesale">
+      <p class="eyebrow">Stockists + wholesale</p>
+      <h2 class="display">Stock Renavital.</h2>
+      <p>We partner with pharmacies, health shops, gyms and wellness practitioners across South Africa. Ask about trade pricing, display stands and staff training.</p>
+      <button type="button" class="btn-primary" data-pick-wholesale>Enquire about wholesale</button>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  const f = RV.$('[data-contact]');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    f.innerHTML = `<div class="note-box" style="padding:32px"><p class="eyebrow" style="margin-bottom:12px">Message sent</p><p style="margin:0;font-size:17px;color:var(--navy)">Thanks, we’ll be in touch within one working day.</p><p style="margin:12px 0 0">Demo only. In the live store this goes straight to Renavital’s inbox.</p></div>`;
+  });
+  RV.$('[data-pick-wholesale]').addEventListener('click', () => {
+    RV.$('#ct').value = 'Stockists + wholesale';
+    RV.$('#cn').scrollIntoView({ behavior: 'smooth', block: 'center' }); RV.$('#cn').focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>

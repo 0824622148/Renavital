@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Renavital</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="rv">
+  <header class="co-top pad">
+    <a href="index.html" class="logo logo--header">renavital<span class="logo__dot">.</span></a>
+    <span class="co-secure">
+      <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="8" width="13" height="9" rx="2"/><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+      <span>Secure checkout</span>
+    </span>
+  </header>
+
+  <div class="co" data-co>
+    <section class="co__form pad">
+      <div class="co__form-inner">
+        <ol class="steps"><li><a href="cart.html">Bag</a></li><li class="is-on">Details &amp; delivery</li><li>Payment</li></ol>
+        <div class="demo-banner"><b>Demo store.</b> No payment will be taken and nothing you enter is sent anywhere. In the live store, payment happens on PayFast’s secure page.</div>
+
+        <form id="checkout" novalidate>
+          <div class="co-sec">
+            <h2><span>1</span>Contact</h2>
+            <div class="stack">
+              <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+              <div class="field"><label for="phone">Mobile number <small style="font-weight:500;color:var(--muted)">(for delivery updates)</small></label><input id="phone" type="tel" autocomplete="tel" placeholder="08X XXX XXXX" required></div>
+              <label class="check"><input type="checkbox" checked> Email me wellness tips and offers</label>
+            </div>
+          </div>
+
+          <div class="co-sec">
+            <h2><span>2</span>Delivery</h2>
+            <div class="opts" style="margin-top:0" data-ship></div>
+            <div class="stack" style="margin-top:20px">
+              <div class="grid-2">
+                <div class="field"><label for="fn">First name</label><input id="fn" autocomplete="given-name" required></div>
+                <div class="field"><label for="ln">Last name</label><input id="ln" autocomplete="family-name" required></div>
+              </div>
+              <div class="field"><label for="addr">Street address</label><input id="addr" autocomplete="address-line1" placeholder="House number and street name" required></div>
+              <div class="field"><label for="addr2">Apartment, complex, unit <small style="font-weight:500;color:var(--muted)">(optional)</small></label><input id="addr2" autocomplete="address-line2"></div>
+              <div class="grid-2">
+                <div class="field"><label for="suburb">Suburb</label><input id="suburb" required></div>
+                <div class="field"><label for="city">City / town</label><input id="city" autocomplete="address-level2" required></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="prov">Province</label>
+                  <select id="prov" required>
+                    <option value="">Select…</option>
+                    <option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option>
+                    <option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option>
+                  </select>
+                </div>
+                <div class="field"><label for="postal">Postal code</label><input id="postal" inputmode="numeric" maxlength="4" autocomplete="postal-code" required></div>
+              </div>
+              <div class="field" data-pickup hidden><label for="pp">Choose a pick-up point</label>
+                <select id="pp"><option>Nearest to my address (we’ll confirm by SMS)</option><option>Pick-up point at a local pharmacy</option><option>Pick-up point at a local retailer</option><option>Smart locker (24/7 access)</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="co-sec">
+            <h2><span>3</span>Payment</h2>
+            <div class="opts" style="margin-top:0">
+              <label class="opt"><input type="radio" name="pay" value="Card" checked><span class="opt__txt"><b>Credit or debit card</b><small>Visa, Mastercard, Amex</small></span></label>
+              <label class="opt"><input type="radio" name="pay" value="Instant EFT"><span class="opt__txt"><b>Instant EFT</b><small>Pay straight from your bank account</small></span></label>
+              <label class="opt"><input type="radio" name="pay" value="SnapScan"><span class="opt__txt"><b>SnapScan / Zapper</b><small>Scan to pay with your phone</small></span></label>
+            </div>
+            <div class="paybox">After you click <b>Pay now</b>, you’ll be taken to <b>PayFast</b>, South Africa’s trusted payment gateway, to finish paying securely. Renavital never sees or stores your card details.</div>
+          </div>
+
+          <label class="check" style="margin-bottom:22px"><input type="checkbox" id="terms" required> I agree to the <a href="policies.html#terms" target="_blank">terms</a> and <a href="policies.html#privacy" target="_blank">privacy policy</a></label>
+          <p class="code-msg" data-err style="color:#B3261E" hidden></p>
+          <button type="submit" class="btn-primary btn-block" data-pay>Pay now</button>
+          <p style="margin-top:18px;text-align:center"><a href="cart.html" class="text-link" style="font-size:14px">Return to bag</a></p>
+        </form>
+      </div>
+    </section>
+
+    <aside class="co__aside pad">
+      <div class="co__aside-inner" data-sum></div>
+    </aside>
+  </div>
+</div>
+
+<div class="paying" data-paying hidden><div class="spinner"></div><span data-paying-msg>Taking you to PayFast…</span></div>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  if (!RV.cart.count()) { location.replace('cart.html'); return; }
+  let ship = 'courier';
+  let code = sessionStorage.getItem('rv_code') || '';
+
+  const shipBox = RV.$('[data-ship]');
+  const renderShip = () => {
+    const t = RV.totals(code, ship);
+    shipBox.innerHTML = RV.SHIPPING.map((s) => `
+      <label class="opt"><input type="radio" name="ship" value="${s.id}" ${s.id === ship ? 'checked' : ''}>
+        <span class="opt__txt"><b>${s.name}</b><small>${s.note}</small></span>
+        <span class="opt__price">${t.sub - t.discount >= RV.FREE_SHIPPING ? 'Free' : RV.fmt(s.price)}</span></label>`).join('');
+    RV.$$('input[name="ship"]', shipBox).forEach((r) => r.addEventListener('change', () => { ship = r.value; RV.$('[data-pickup]').hidden = ship !== 'pickup'; renderSum(); renderShip(); }));
+  };
+
+  const sum = RV.$('[data-sum]');
+  const renderSum = () => {
+    const t = RV.totals(code, ship);
+    sum.innerHTML = `
+      <div class="co-lines">${RV.cart.lines().map((l) => `
+        <div class="line"><span class="thumb-wrap"><span class="thumb" style="--card:${l.p.card}"><img src="${l.p.img}" alt=""></span><span class="qty-badge">${l.qty}</span></span>
+        <div class="line__info"><span class="line__name">${l.p.name}</span><p class="line__meta" style="margin-bottom:0">${l.sub ? 'Subscribe &amp; save · every 30 days' : '30 day supply'}</p></div>
+        <span class="line__price">${RV.fmt(l.total)}</span></div>`).join('')}</div>
+      <form class="code" data-code><label for="code" class="sr-only">Discount code</label><input id="code" placeholder="Discount code" value="${RV.esc(code)}"><button type="submit">Apply</button></form>
+      ${code ? `<p class="code-msg">${t.rate ? `<b>${code.toUpperCase()}</b> applied: ${t.rate * 100}% off.` : 'That code isn’t valid.'}</p>` : '<p class="code-msg">Try <b>WELCOME10</b>.</p>'}
+      <div class="sumrow"><span>Subtotal</span><span>${RV.fmt(t.sub)}</span></div>
+      ${t.discount ? `<div class="sumrow sumrow--save"><span>Discount</span><span>−${RV.fmt(t.discount)}</span></div>` : ''}
+      <div class="sumrow"><span>Delivery · ${t.opt.name.toLowerCase()}</span><span>${t.shipping ? RV.fmt(t.shipping) : 'Free'}</span></div>
+      <div class="sumrow sumrow--total"><span>Total</span><span>ZAR ${RV.fmt(t.total)}</span></div>
+      <p class="code-msg" style="margin-top:8px">Including VAT.</p>`;
+    RV.$('[data-code]').addEventListener('submit', (e) => { e.preventDefault(); code = RV.$('#code').value.trim(); sessionStorage.setItem('rv_code', code); renderSum(); renderShip(); });
+  };
+
+  renderShip(); renderSum();
+
+  const form = RV.$('#checkout'), err = RV.$('[data-err]');
+  form.addEventListener('input', () => { err.hidden = true; });
+  form.addEventListener('change', () => { err.hidden = true; });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = RV.$$('[required]', form).find((f) => (f.type === 'checkbox' ? !f.checked : !f.value.trim()) || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)));
+    if (bad) {
+      err.hidden = false;
+      err.textContent = bad.id === 'terms' ? 'Please accept the terms to continue.' : 'Please check the highlighted field: ' + (bad.labels[0] ? bad.labels[0].textContent.replace(/\(.*\)/, '').trim() : 'required') + '.';
+      bad.focus(); bad.style.borderColor = '#B3261E'; setTimeout(() => (bad.style.borderColor = ''), 2500);
+      return;
+    }
+    err.hidden = true;
+    const t = RV.totals(code, ship);
+    const v = (id) => RV.$('#' + id).value.trim();
+    const order = {
+      no: 'RV-' + String(Date.now()).slice(-6), date: new Date().toISOString(), email: v('email'), phone: v('phone'),
+      name: v('fn') + ' ' + v('ln'), address: [v('addr'), v('addr2'), v('suburb'), v('city'), v('prov'), v('postal')].filter(Boolean).join(', '),
+      ship: t.opt.name, pay: RV.$('input[name="pay"]:checked').value,
+      lines: RV.cart.lines().map((l) => ({ id: l.p.id, name: l.p.name, qty: l.qty, sub: l.sub, total: l.total })),
+      sub: t.sub, discount: t.discount, shipping: t.shipping, total: t.total,
+    };
+    const paying = RV.$('[data-paying]'), msg = RV.$('[data-paying-msg]');
+    paying.hidden = false;
+    setTimeout(() => (msg.textContent = 'Payment approved (demo)'), 1400);
+    setTimeout(() => {
+      localStorage.setItem('rv_last_order', JSON.stringify(order));
+      sessionStorage.removeItem('rv_code');
+      RV.cart.clear();
+      location.href = 'order-confirmed.html';
+    }, 2300);
+  });
+})();
+</script>
+</body>
+</html>

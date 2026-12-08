@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed — Renavital</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="rv">
+  <div id="site-header"></div>
+  <main class="page pad"><div class="confirm" data-confirm></div></main>
+  <div id="site-footer"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  const root = RV.$('[data-confirm]');
+  let o = null; try { o = JSON.parse(localStorage.getItem('rv_last_order')); } catch (e) {}
+  if (!o) {
+    root.innerHTML = `<h1 class="display">No recent order.</h1><p class="page-head__lede">Looks like you haven’t placed an order on this device yet.</p><p style="margin-top:32px"><a href="shop.html" class="btn-primary">Shop the range</a></p>`;
+    return;
+  }
+  const first = RV.esc(o.name.split(' ')[0]);
+  const eta = new Date(o.date); eta.setDate(eta.getDate() + (o.ship.startsWith('Collect') ? 5 : 4));
+  root.innerHTML = `
+    <div class="confirm__tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></div>
+    <p class="eyebrow" style="margin-bottom:18px">Order ${RV.esc(o.no)}</p>
+    <h1 class="display">Thank you, <span class="serif" style="color:var(--serif-accent)">${first}.</span></h1>
+    <p class="page-head__lede">Your order is confirmed. We’ve sent a confirmation to <b>${RV.esc(o.email)}</b> and we’ll SMS tracking details to ${RV.esc(o.phone)} as soon as it ships.</p>
+
+    <ol class="timeline">
+      <li class="done now">Confirmed<small>Today</small></li>
+      <li>Packed<small>Within 1 working day</small></li>
+      <li>With courier<small>Tracking via SMS</small></li>
+      <li>Delivered<small>By ${eta.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' })}</small></li>
+    </ol>
+
+    <div class="confirm__grid">
+      <div class="card-box">
+        <h2>Order summary</h2>
+        ${o.lines.map((l) => { const p = RV.byId(l.id); return `<div class="line" style="padding:12px 0"><span class="thumb" style="--card:${p.card};width:56px;height:64px"><img src="${p.img}" alt=""></span><div class="line__info"><span class="line__name">${l.qty} × ${l.name}</span><p class="line__meta" style="margin:2px 0 0">${l.sub ? 'Subscribe &amp; save · every 30 days' : 'One-time purchase'}</p></div><span class="line__price">${RV.fmt(l.total)}</span></div>`; }).join('')}
+        <div style="margin-top:14px">
+          <div class="sumrow"><span>Subtotal</span><span>${RV.fmt(o.sub)}</span></div>
+          ${o.discount ? `<div class="sumrow sumrow--save"><span>Discount</span><span>−${RV.fmt(o.discount)}</span></div>` : ''}
+          <div class="sumrow"><span>Delivery</span><span>${o.shipping ? RV.fmt(o.shipping) : 'Free'}</span></div>
+          <div class="sumrow sumrow--total"><span>Paid</span><span>${RV.fmt(o.total)}</span></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card-box"><h2>Delivery</h2><p><b style="color:var(--navy)">${RV.esc(o.name)}</b><br>${RV.esc(o.address)}<br><br>${RV.esc(o.ship)}</p></div>
+        <div class="card-box"><h2>Payment</h2><p>${RV.esc(o.pay)} via PayFast<br>Status: <b style="color:#2E7D5B">Paid (demo)</b></p></div>
+        <a href="track.html?order=${encodeURIComponent(o.no)}" class="btn-primary btn-block">Track this order</a>
+        <a href="shop.html" class="text-link" style="align-self:center">Continue shopping</a>
+      </div>
+    </div>
+    <p class="sample-note" style="margin-top:32px">Demo order. No payment was taken and no order was created.</p>`;
+})();
+</script>
+</body>
+</html>

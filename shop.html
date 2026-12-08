@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all supplements — Renavital</title>
+  <meta name="description" content="Shop Renavital’s daily supplements: multivitamins, beauty, stress + sleep and gut health. Free delivery in South Africa over R600.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="rv">
+  <div id="site-header"></div>
+
+  <main class="lineup pad" style="padding-top:64px">
+    <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Shop</li></ol>
+    <div class="shop-head">
+      <div>
+        <p class="eyebrow lineup__eyebrow" data-shop-eyebrow>Shop all</p>
+        <h1 class="display" data-shop-title>The full line-up.</h1>
+      </div>
+      <p class="lineup__intro">Four focused formulas. Each one does a clear job, with a label you can actually read.</p>
+    </div>
+
+    <div class="shop-tools">
+      <div class="chips" role="group" aria-label="Filter products">
+        <button type="button" class="chip" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="daily">Daily health</button>
+        <button type="button" class="chip" data-filter="beauty">Beauty</button>
+        <button type="button" class="chip" data-filter="stress">Stress + sleep</button>
+        <button type="button" class="chip" data-filter="gut">Gut health</button>
+      </div>
+      <label class="sort">Sort
+        <select data-sort>
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="rated">Top rated</option>
+        </select>
+      </label>
+    </div>
+    <p class="shop-count" data-count></p>
+    <div class="products" data-grid></div>
+
+    <section class="bundle">
+      <div class="bundle__copy">
+        <p class="eyebrow">The full ritual</p>
+        <h2 class="display">Build your daily routine.</h2>
+        <p>Mix any two or more formulas and your order ships free once you pass R600. Choose subscribe &amp; save on any product page to take 10% off every refill.</p>
+        <button type="button" class="btn-primary" data-bundle>Add all four to bag</button>
+      </div>
+      <div class="bundle__media">
+        <img src="assets/images/bottle-r.png" alt="">
+        <img src="assets/images/bottle-gw.png" alt="">
+        <img src="assets/images/bottle-cr.png" alt="">
+        <img src="assets/images/bottle-gd.png" alt="">
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  let cat = RV.CATS[params.get('cat')] ? params.get('cat') : 'all';
+  let sort = 'featured';
+  const grid = RV.$('[data-grid]'), count = RV.$('[data-count]');
+  const titles = { all: ['Shop all', 'The full line-up.'], daily: ['Daily health', 'Everyday essentials.'], beauty: ['Beauty + women’s health', 'Glow, from within.'], stress: ['Stress + sleep', 'Calm, on repeat.'], gut: ['Gut health', 'Feel good inside.'] };
+
+  const render = () => {
+    let list = RV.PRODUCTS.filter((p) => cat === 'all' || p.cat === cat);
+    if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+    if (sort === 'rated') list = [...list].sort((a, b) => b.rating - a.rating);
+    grid.innerHTML = list.map(RV.card).join('');
+    count.textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
+    RV.$$('[data-filter]').forEach((c) => { const on = c.dataset.filter === cat; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on); });
+    RV.$('[data-shop-eyebrow]').textContent = titles[cat][0];
+    RV.$('[data-shop-title]').textContent = titles[cat][1];
+    document.title = (cat === 'all' ? 'Shop all supplements' : titles[cat][0]) + ' — Renavital';
+  };
+  RV.$$('[data-filter]').forEach((c) => c.addEventListener('click', () => {
+    cat = c.dataset.filter;
+    history.replaceState(null, '', cat === 'all' ? 'shop.html' : 'shop.html?cat=' + cat);
+    render();
+  }));
+  RV.$('[data-sort]').addEventListener('change', (e) => { sort = e.target.value; render(); });
+  RV.$('[data-bundle]').addEventListener('click', () => { RV.PRODUCTS.forEach((p) => RV.cart.add(p.id)); RV.toast('All four formulas added to your bag'); RV.openCart(); });
+  render();
+})();
+</script>
+</body>
+</html>
