@@ -166,8 +166,7 @@ a.product__row:hover span:first-child { text-decoration: underline; text-underli
 .buy { display: flex; gap: 12px; margin-top: 18px; }
 .buy .btn-primary { flex: 1; }
 .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
-.trust div { padding: 14px 10px; border-radius: 10px; background: #F2F4FA; font-size: 12px; font-weight: 600; text-align: center; line-height: 1.35; }
-.trust span { display: block; margin-bottom: 4px; font-size: 17px; }
+.trust div { padding: 14px 12px; border-top: 2px solid var(--navy); background: #F5F6FB; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
 .acc { margin-top: 28px; border-top: 1px solid var(--line); }
 .acc details { border-bottom: 1px solid var(--line); }
 .acc summary { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
