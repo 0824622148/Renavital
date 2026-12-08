@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renavital — Daily wellness, made clear</title>
+  <meta name="description" content="Honest, high-quality supplements made to support your everyday rhythm. Formulated for South African lives.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="rv" id="top">
+
+  <!-- Announcement bar -->
+  <div class="topbar pad">Free delivery across South Africa on orders over R600</div>
+
+  <!-- Header -->
+  <header class="header pad">
+    <div class="header__left">
+      <button type="button" class="menu-btn" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16"/></svg>
+        <span class="menu-btn__label">MENU</span>
+      </button>
+    </div>
+    <a href="#top" class="logo logo--header">renavital<span class="logo__dot">.</span></a>
+    <div class="header__right">
+      <button type="button" class="icon-btn" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l6 6"/></svg>
+      </button>
+      <button type="button" class="icon-btn" aria-label="Bag" data-cart-btn>
+        <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h18l-1 15H3L2 8z"/><path d="M7 8V5a4 4 0 0 1 8 0v3"/></svg>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__copy pad">
+        <p class="eyebrow hero__eyebrow">Daily wellness, made clear</p>
+        <h1 class="hero__title">
+          <span class="hero__line">Feel more like</span>
+          <span class="hero__you serif">you.</span>
+        </h1>
+        <p class="hero__lede">Honest, high-quality supplements made to support your everyday rhythm — from the first meeting to the last golden hour.</p>
+        <div class="hero__actions">
+          <a href="#lineup" class="btn-primary">Find your daily formula</a>
+          <a href="#standard" class="text-link">Why Renavital
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg>
+          </a>
+        </div>
+        <div class="za">
+          <div class="za__badge">ZA</div>
+          <p class="za__text">Formulated for<br>South African lives</p>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="assets/images/hero.jpg" alt="Smiling woman in soft blue light">
+        <span class="hero__pill">New ritual, same you</span>
+        <div class="hero__card">
+          <p class="hero__card-eyebrow">Thoughtfully made</p>
+          <p class="hero__card-text serif">Clear labels. Considered formulas. Ingredients that earn their place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee (track content is duplicated by js/main.js for a seamless loop) -->
+    <div class="marquee" aria-label="Transparent ingredients, made in South Africa, evidence-informed formulas">
+      <div class="marquee__track" data-marquee>
+        <span class="marquee__item">Transparent ingredients</span>
+        <span class="marquee__item">Made in South Africa</span>
+        <span class="marquee__item">Evidence-informed formulas</span>
+        <span class="marquee__item">Transparent ingredients</span>
+        <span class="marquee__item">Made in South Africa</span>
+        <span class="marquee__item">Evidence-informed formulas</span>
+      </div>
+    </div>
+
+    <!-- Line-up -->
+    <section id="lineup" class="lineup pad">
+      <div class="lineup__head">
+        <div>
+          <p class="eyebrow lineup__eyebrow">Start with what you need</p>
+          <h2 class="display">Your daily line-up.</h2>
+        </div>
+        <p class="lineup__intro">Simple support for full days, big goals and feeling good in your body.</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter products">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="daily" aria-pressed="false">Daily health</button>
+        <button type="button" class="chip" data-filter="beauty" aria-pressed="false">Beauty</button>
+        <button type="button" class="chip" data-filter="stress" aria-pressed="false">Stress + sleep</button>
+        <button type="button" class="chip" data-filter="gut" aria-pressed="false">Gut health</button>
+      </div>
+
+      <div class="products">
+        <article class="product" data-cat="daily" style="--card:#3D4D8A">
+          <div class="product__card">
+            <span class="ring ring--lg"></span><span class="ring ring--sm"></span>
+            <span class="badge">Bestseller</span>
+            <img class="product__bottle" src="assets/images/bottle-r.png" alt="Renavital R+ Daily Health bottle">
+            <button type="button" class="add-btn" data-add="r" aria-label="Add Daily Multi+ to bag">Add</button>
+          </div>
+          <div class="product__bar"></div>
+          <div class="product__row"><span>Daily Multi+</span><span>R349</span></div>
+          <p class="product__sub">Everyday essentials · 30 day supply</p>
+        </article>
+
+        <article class="product" data-cat="beauty" style="--card:#6573A1">
+          <div class="product__card">
+            <span class="ring ring--lg"></span><span class="ring ring--sm"></span>
+            <span class="badge">New</span>
+            <img class="product__bottle" src="assets/images/bottle-gw.png" alt="Renavital GW Beauty bottle">
+            <button type="button" class="add-btn" data-add="gw" aria-label="Add Glow Within to bag">Add</button>
+          </div>
+          <div class="product__bar"></div>
+          <div class="product__row"><span>Glow Within</span><span>R395</span></div>
+          <p class="product__sub">Skin, hair + nails · 30 day supply</p>
+        </article>
+
+        <article class="product" data-cat="stress" style="--card:#8A9CBE">
+          <div class="product__card">
+            <span class="ring ring--lg"></span><span class="ring ring--sm"></span>
+            <img class="product__bottle" src="assets/images/bottle-cr.png" alt="Renavital CR Stress + Sleep bottle">
+            <button type="button" class="add-btn" data-add="cr" aria-label="Add Calm + Restore to bag">Add</button>
+          </div>
+          <div class="product__bar"></div>
+          <div class="product__row"><span>Calm + Restore</span><span>R329</span></div>
+          <p class="product__sub">Magnesium complex · 30 day supply</p>
+        </article>
+
+        <article class="product" data-cat="gut" style="--card:#B3C0DB">
+          <div class="product__card">
+            <span class="ring ring--lg"></span><span class="ring ring--sm"></span>
+            <img class="product__bottle" src="assets/images/bottle-gd.png" alt="Renavital GD Gut Health bottle">
+            <button type="button" class="add-btn" data-add="gd" aria-label="Add Gut Daily to bag">Add</button>
+          </div>
+          <div class="product__bar"></div>
+          <div class="product__row"><span>Gut Daily</span><span>R379</span></div>
+          <p class="product__sub">Pre + probiotic · 30 day supply</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- The Renavital standard -->
+    <section id="standard" class="standard">
+      <div class="standard__intro pad">
+        <p class="eyebrow standard__eyebrow">The Renavital standard</p>
+        <h2 class="display standard__title">Nothing hidden.<br>Nothing extra.</h2>
+        <p class="standard__lede">Wellness should never feel like homework. We make every ingredient easy to understand and every formula easy to trust.</p>
+        <a href="#standard" class="text-link text-link--light standard__link">Explore our standards
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg>
+        </a>
+      </div>
+      <div class="cells">
+        <div class="cell"><span class="cell__num serif">01</span><div><h3>Purposeful doses</h3><p>Every amount is selected to do meaningful work, not fill a label.</p></div></div>
+        <div class="cell"><span class="cell__num serif">02</span><div><h3>Proudly local</h3><p>Developed with local experts and made to fit South African life.</p></div></div>
+        <div class="cell"><span class="cell__num serif">03</span><div><h3>Clear by design</h3><p>Simple language and transparent sourcing, from formula to finish.</p></div></div>
+        <div class="cell"><span class="cell__num serif">04</span><div><h3>Quality checked</h3><p>Carefully screened ingredients and considered manufacturing standards.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote pad">
+      <p class="eyebrow">A little reminder</p>
+      <blockquote class="quote__text">“Feeling well is not one big decision. It’s the <span class="serif quote__em">small things, daily.</span>”</blockquote>
+      <p class="quote__by">Renavital philosophy</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer pad">
+    <div class="footer__grid">
+      <div>
+        <h2 class="display footer__title">Good things, in your inbox.</h2>
+        <form class="signup" data-signup>
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" placeholder="Your email address" required>
+          <button type="submit">Join us</button>
+        </form>
+      </div>
+      <div class="footer__cols">
+        <nav aria-label="Shop" class="footer__col">
+          <p class="eyebrow">Shop</p>
+          <a href="#lineup">All products</a>
+          <a href="#lineup">Women’s health</a>
+          <a href="#lineup">Sleep + stress</a>
+          <a href="#lineup">Gut health</a>
+        </nav>
+        <nav aria-label="Renavital" class="footer__col">
+          <p class="eyebrow">Renavital</p>
+          <a href="#standard">Our story</a>
+          <a href="#standard">Our science</a>
+          <a href="#top">FAQs</a>
+          <a href="#top">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <a href="#top" class="logo logo--footer">renavital<span>.</span></a>
+      <div class="footer__legal">
+        <a href="#top" class="footer__pdf">Download brand PDF</a>
+        <span>© 2026 Renavital Wellness (Pty) Ltd · Cape Town, South Africa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Menu drawer -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__overlay" data-menu-close></div>
+    <nav class="drawer__panel" aria-label="Main menu">
+      <div class="drawer__head">
+        <a href="#top" class="logo logo--drawer" data-menu-close>renavital<span>.</span></a>
+        <button type="button" class="icon-btn" data-menu-close aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg>
+        </button>
+      </div>
+      <div class="drawer__links">
+        <a href="#lineup" data-menu-close>Shop all<svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg></a>
+        <a href="#lineup" data-menu-close>Daily health<svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg></a>
+        <a href="#lineup" data-menu-close>Women’s health<svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg></a>
+        <a href="#lineup" data-menu-close>Gut + digestion<svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg></a>
+        <a href="#lineup" data-menu-close>Sleep + stress<svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg></a>
+        <a href="#standard" data-menu-close>Our science<svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8"/></svg></a>
+      </div>
+      <p class="drawer__foot">Made for real life in South Africa. Thoughtful formulas, transparent ingredients, no guesswork.</p>
+    </nav>
+  </div>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
